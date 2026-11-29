@@ -1,0 +1,218 @@
+<app-navbar></app-navbar>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <span class="hero-tag">
+      ❤️ GOOD FOOD. GREAT FRIENDSHIPS.
+    </span>
+
+    <h1>
+      Khaana Wahi.<br>
+      <span>Yaari Nayi!</span>
+    </h1>
+
+    <p>
+      From delicious burgers to spicy street-style momos,
+      discover flavours that bring friends together.
+      Because every great friendship deserves great food!
+    </p>
+
+    <a href="#menu" class="primary-button">
+      Explore Our Menu →
+    </a>
+
+    <div class="hero-stats">
+      <div>
+        <strong>4.8 ⭐</strong>
+        <small>Food Lovers Rating</small>
+      </div>
+
+      <div>
+        <strong>20+</strong>
+        <small>Delicious Dishes</small>
+      </div>
+
+      <div>
+        <strong>100%</strong>
+        <small>Made with Love</small>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-image">
+
+    <img
+      src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=1000&auto=format&fit=crop"
+      alt="Delicious burger and street food"
+    >
+
+    <div class="floating-card">
+      <span>🍔</span>
+      <div>
+        <strong>Made Fresh</strong>
+        <small>Just for your cravings!</small>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- Food Categories -->
+<section class="category-section">
+
+  <div class="section-heading">
+    <span class="section-tag">EXPLORE YOUR CRAVINGS</span>
+    <h2>What are you craving today?</h2>
+  </div>
+
+  <div class="category-list">
+
+    <button
+      *ngFor="let category of categories; let i = index"
+      [class.active]="selectedCategory === category"
+      (click)="selectCategory(category)"
+      class="category-button"
+    >
+      <span>{{ ['🍽️', '🍔', '🍕', '🍜', '🍟', '🥤'][i] }}</span>
+      {{ category }}
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- Food Menu -->
+<section class="menu-section" id="menu">
+
+  <div class="section-heading menu-heading">
+
+    <div>
+      <span class="section-tag">FRESHLY PREPARED</span>
+      <h2>Our Delicious Menu</h2>
+      <p>Good food, good mood, good company!</p>
+    </div>
+
+    <div class="search-box">
+      <span>🔍</span>
+
+      <input
+        type="text"
+        placeholder="Search your favourite food..."
+        (input)="onSearch($event)"
+      >
+    </div>
+
+  </div>
+
+
+  <div class="food-grid">
+
+    @for (food of filteredFoods; track food.id) {
+
+      <article class="food-card">
+
+        <div class="food-image">
+
+          <img
+            [src]="food.image"
+            [alt]="food.name"
+            loading="lazy"
+          >
+
+          @if (food.badge) {
+            <span class="food-badge">
+              {{ food.badge }}
+            </span>
+          }
+
+        </div>
+
+        <div class="food-details">
+
+          <div class="food-title-row">
+
+            <h3>{{ food.name }}</h3>
+
+            <span
+              class="veg-indicator"
+              [class.non-veg]="!food.isVeg"
+              [title]="food.isVeg ? 'Vegetarian' : 'Non-vegetarian'"
+            ></span>
+
+          </div>
+
+          <p>{{ food.description }}</p>
+
+          <div class="food-rating">
+            ⭐ {{ food.rating }}
+          </div>
+
+          <div class="food-footer">
+
+            <strong class="food-price">
+              ₹{{ food.price }}
+            </strong>
+
+            <button
+              class="add-button"
+              (click)="addToCart(food)"
+            >
+              + Add
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    } @empty {
+
+      <div class="empty-state">
+        <span>🍽️</span>
+        <h3>No food found!</h3>
+        <p>Try searching for something else.</p>
+      </div>
+
+    }
+
+  </div>
+
+</section>
+
+
+<!-- Friendship Banner -->
+<section class="friendship-banner" id="about">
+
+  <div class="friendship-content">
+
+    <span>❤️ MADE FOR YOUR JIGRIS</span>
+
+    <h2>
+      Food tastes better<br>
+      when shared with friends!
+    </h2>
+
+    <p>
+      Gather your gang, share your favourite bites
+      and create memories with every meal.
+    </p>
+
+    <a href="#menu" class="banner-button">
+      Let's Eat Together →
+    </a>
+
+  </div>
+
+</section>
+
+
+<!-- Footer -->
+<app-footer></app-footer>
