@@ -15,9 +15,10 @@
     <a href="#about">Our Story</a>
   </nav>
 
-  <a href="#menu" class="cart-button">
+  <a routerLink="/cart" class="cart-button">
     <span>🛒</span>
     Cart
+
     <span class="cart-count">
       {{ cartService.cartCount() }}
     </span>

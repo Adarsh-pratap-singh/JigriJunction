@@ -11,24 +11,50 @@ export interface CartItem {
 })
 export class CartService {
 
-  private cartItems = signal<CartItem[]>([]);
+  private readonly storageKey = 'jigri-junction-cart';
+
+  private cartItems = signal<CartItem[]>(this.loadCart());
 
   items = this.cartItems.asReadonly();
 
+  // Total number of individual food items
   cartCount = computed(() =>
-    this.cartItems().reduce((total, item) => total + item.quantity, 0)
+    this.cartItems().reduce(
+      (total, item) => total + item.quantity, 0
+    )
   );
 
-  cartTotal = computed(() =>
+  // Food subtotal
+  subTotal = computed(() =>
     this.cartItems().reduce(
-      (total, item) => total + item.food.price * item.quantity,
-      0
+      (total, item) => total + item.food.price * item.quantity, 0
     )
+  );
+
+  // Illustrative GST calculation: 5%
+  gst = computed(() =>
+    Math.round(this.subTotal() * 0.05 * 100) / 100
+  );
+
+  // Delivery fee: Free for orders of ₹299 or more
+  deliveryFee = computed(() => {
+    if (this.subTotal() === 0 || this.subTotal() >= 299) {
+      return 0;
+    }
+
+    return 30;
+  });
+
+  // Final payable amount
+  grandTotal = computed(() =>
+    this.subTotal() + this.gst() + this.deliveryFee()
   );
 
   addToCart(food: FoodItem): void {
     this.cartItems.update(items => {
-      const existing = items.find(item => item.food.id === food.id);
+      const existing = items.find(
+        item => item.food.id === food.id
+      );
 
       if (existing) {
         return items.map(item =>
@@ -40,12 +66,28 @@ export class CartService {
 
       return [...items, { food, quantity: 1 }];
     });
+
+    this.saveCart();
   }
 
-  removeFromCart(foodId: number): void {
-    this.cartItems.update(items =>
-      items.filter(item => item.food.id !== foodId)
+  increaseQuantity(foodId: number): void {
+    const item = this.cartItems().find(
+      x => x.food.id === foodId
     );
+
+    if (item) {
+      this.updateQuantity(foodId, item.quantity + 1);
+    }
+  }
+
+  decreaseQuantity(foodId: number): void {
+    const item = this.cartItems().find(
+      x => x.food.id === foodId
+    );
+
+    if (item) {
+      this.updateQuantity(foodId, item.quantity - 1);
+    }
   }
 
   updateQuantity(foodId: number, quantity: number): void {
@@ -61,9 +103,36 @@ export class CartService {
           : item
       )
     );
+
+    this.saveCart();
+  }
+
+  removeFromCart(foodId: number): void {
+    this.cartItems.update(items =>
+      items.filter(item => item.food.id !== foodId)
+    );
+
+    this.saveCart();
   }
 
   clearCart(): void {
     this.cartItems.set([]);
+    this.saveCart();
+  }
+
+  private saveCart(): void {
+    localStorage.setItem(
+      this.storageKey,
+      JSON.stringify(this.cartItems())
+    );
+  }
+
+  private loadCart(): CartItem[] {
+    try {
+      const stored = localStorage.getItem(this.storageKey);
+      return stored ? JSON.parse(stored) as CartItem[] : [];
+    } catch {
+      return [];
+    }
   }
 }

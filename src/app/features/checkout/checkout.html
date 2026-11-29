@@ -1,0 +1,258 @@
+<app-navbar></app-navbar>
+
+<section class="checkout-page">
+
+  @if (!order) {
+
+    <div class="page-heading">
+      <span class="section-tag">ALMOST THERE ❤️</span>
+      <h1>Complete Your Order</h1>
+      <p>Just a few details before your food reaches you.</p>
+    </div>
+
+    @if (cartService.items().length > 0) {
+
+      <div class="checkout-layout">
+
+        <!-- Customer Details -->
+        <div class="checkout-form">
+
+          <h2>Delivery Information</h2>
+
+          <form #checkoutForm="ngForm"
+                (ngSubmit)="placeOrder()">
+
+            <div class="form-group">
+              <label>Full Name *</label>
+
+              <input
+                type="text"
+                name="fullName"
+                [(ngModel)]="customer.fullName"
+                required
+                minlength="3"
+                placeholder="Enter your full name"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Mobile Number *</label>
+
+              <input
+                type="tel"
+                name="mobile"
+                [(ngModel)]="customer.mobile"
+                required
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                placeholder="10-digit mobile number"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+
+              <input
+                type="email"
+                name="email"
+                [(ngModel)]="customer.email"
+                email
+                placeholder="Enter your email"
+              >
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Address *</label>
+
+              <textarea
+                name="address"
+                [(ngModel)]="customer.address"
+                required
+                minlength="10"
+                rows="4"
+                placeholder="House number, street, area, city, PIN code"
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>Special Instructions</label>
+
+              <textarea
+                name="instructions"
+                [(ngModel)]="customer.instructions"
+                rows="2"
+                placeholder="Any special instructions?"
+              ></textarea>
+            </div>
+
+
+            <!-- Payment -->
+            <h2 class="payment-heading">Payment Method</h2>
+
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="paymentMethod"
+                [(ngModel)]="paymentMethod"
+                value="Cash on Delivery"
+              >
+
+              <span>💵 Cash on Delivery</span>
+            </label>
+
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="paymentMethod"
+                [(ngModel)]="paymentMethod"
+                value="UPI (Demo)"
+              >
+
+              <span>📱 UPI (Demo only)</span>
+            </label>
+
+            <p class="payment-note">
+              Online payments are not enabled in this frontend demo.
+            </p>
+
+            <button
+              type="submit"
+              class="place-order-button"
+              [disabled]="checkoutForm.invalid"
+            >
+              Place Order · ₹{{ cartService.grandTotal() }}
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- Order Summary -->
+        <aside class="checkout-summary">
+
+          <h2>Your Order</h2>
+
+          @for (item of cartService.items(); track item.food.id) {
+
+            <div class="checkout-item">
+
+              <img
+                [src]="item.food.image"
+                [alt]="item.food.name"
+              >
+
+              <div>
+                <strong>{{ item.food.name }}</strong>
+                <small>Quantity: {{ item.quantity }}</small>
+              </div>
+
+              <strong>
+                ₹{{ item.food.price * item.quantity }}
+              </strong>
+
+            </div>
+
+          }
+
+          <div class="summary-line">
+            <span>Subtotal</span>
+            <strong>₹{{ cartService.subTotal() }}</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>GST (5%)</span>
+            <strong>₹{{ cartService.gst() }}</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>Delivery</span>
+            <strong>₹{{ cartService.deliveryFee() }}</strong>
+          </div>
+
+          <div class="grand-total">
+            <span>Total Payable</span>
+            <strong>₹{{ cartService.grandTotal() }}</strong>
+          </div>
+
+        </aside>
+
+      </div>
+
+    } @else {
+
+      <div class="empty-checkout">
+        <h2>Your cart is empty!</h2>
+        <a routerLink="/">Explore Our Menu</a>
+      </div>
+
+    }
+
+  } @else {
+
+    <!-- Order Confirmation -->
+
+    <div class="confirmation">
+
+      <div class="success-icon">✓</div>
+
+      <span class="section-tag">ORDER SUCCESSFULLY PLACED</span>
+
+      <h1>Thank You, {{ order.customer.fullName }}! ❤️</h1>
+
+      <p>
+        Your order has been received.
+        Get ready for some delicious food!
+      </p>
+
+      <div class="order-id">
+        <span>Order ID</span>
+        <strong>{{ order.orderId }}</strong>
+      </div>
+
+      <div class="confirmation-details">
+
+        <div>
+          <span>Order Status</span>
+          <strong>{{ order.status }}</strong>
+        </div>
+
+        <div>
+          <span>Payment Method</span>
+          <strong>{{ order.paymentMethod }}</strong>
+        </div>
+
+        <div>
+          <span>Amount Paid / Due</span>
+          <strong>₹{{ order.grandTotal }}</strong>
+        </div>
+
+        <div>
+          <span>Delivery Address</span>
+          <strong>{{ order.customer.address }}</strong>
+        </div>
+
+      </div>
+
+      <h3>Ordered Items</h3>
+
+      @for (item of order.items; track item.food.id) {
+
+        <div class="confirmed-item">
+          <span>{{ item.food.name }} × {{ item.quantity }}</span>
+          <strong>₹{{ item.food.price * item.quantity }}</strong>
+        </div>
+
+      }
+
+      <a routerLink="/" class="back-home">
+        Back to Home →
+      </a>
+
+    </div>
+
+  }
+
+</section>
+
+<app-footer></app-footer>

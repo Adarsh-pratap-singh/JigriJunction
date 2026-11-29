@@ -1,0 +1,153 @@
+<app-navbar></app-navbar>
+
+<section class="cart-page">
+
+  <div class="page-heading">
+    <span class="section-tag">YOUR FOOD, YOUR CHOICE</span>
+    <h1>My Shopping Cart 🛒</h1>
+    <p>Almost there! Your favourite food is waiting.</p>
+  </div>
+
+  @if (cartService.items().length > 0) {
+
+    <div class="cart-layout">
+
+      <!-- Cart Items -->
+      <div class="cart-items">
+
+        @for (item of cartService.items(); track item.food.id) {
+
+          <article class="cart-item">
+
+            <img
+              [src]="item.food.image"
+              [alt]="item.food.name"
+            >
+
+            <div class="item-details">
+
+              <h3>{{ item.food.name }}</h3>
+
+              <p>{{ item.food.description }}</p>
+
+              <strong>₹{{ item.food.price }}</strong>
+
+              <button
+                class="remove-button"
+                (click)="removeItem(item.food.id)"
+              >
+                Remove
+              </button>
+
+            </div>
+
+            <div class="quantity-control">
+
+              <button
+                (click)="decreaseQuantity(item.food.id)"
+                aria-label="Decrease quantity"
+              >
+                −
+              </button>
+
+              <span>{{ item.quantity }}</span>
+
+              <button
+                (click)="increaseQuantity(item.food.id)"
+                aria-label="Increase quantity"
+              >
+                +
+              </button>
+
+            </div>
+
+            <strong class="item-total">
+              ₹{{ item.food.price * item.quantity }}
+            </strong>
+
+          </article>
+
+        }
+
+        <a routerLink="/" class="continue-shopping">
+          ← Continue Shopping
+        </a>
+
+      </div>
+
+
+      <!-- Order Summary -->
+      <aside class="order-summary">
+
+        <h2>Order Summary</h2>
+
+        <div class="summary-row">
+          <span>Items ({{ cartService.cartCount() }})</span>
+          <strong>₹{{ cartService.subTotal() }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>GST (5%)</span>
+          <strong>₹{{ cartService.gst() }}</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <strong>
+            {{ cartService.deliveryFee() === 0
+              ? 'FREE'
+              : '₹' + cartService.deliveryFee() }}
+          </strong>
+        </div>
+
+        @if (cartService.subTotal() < 299) {
+          <p class="delivery-message">
+            Add ₹{{ 299 - cartService.subTotal() }}
+            more to get free delivery!
+          </p>
+        }
+
+        <div class="summary-total">
+          <span>Grand Total</span>
+          <strong>₹{{ cartService.grandTotal() }}</strong>
+        </div>
+
+        <a
+          routerLink="/checkout"
+          class="checkout-button"
+        >
+          Proceed to Checkout →
+        </a>
+
+        <div class="secure-note">
+          🔒 Your order details are kept secure.
+        </div>
+
+      </aside>
+
+    </div>
+
+  } @else {
+
+    <div class="empty-cart">
+
+      <div class="empty-icon">🛒</div>
+
+      <h2>Your cart is feeling lonely!</h2>
+
+      <p>
+        Looks like you haven't added any delicious food yet.
+        Let's fix that!
+      </p>
+
+      <a routerLink="/" class="checkout-button">
+        Explore Our Menu
+      </a>
+
+    </div>
+
+  }
+
+</section>
+
+<app-footer></app-footer>
