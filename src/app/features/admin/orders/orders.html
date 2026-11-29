@@ -1,0 +1,87 @@
+<app-navbar></app-navbar>
+
+<main class="admin-page">
+  <header class="page-heading">
+    <span class="section-tag">JIGRI JUNCTION</span>
+    <h1>Order Dashboard</h1>
+    <p>Review incoming orders and keep customers updated.</p>
+  </header>
+
+  <aside class="demo-notice">
+    Demo dashboard: orders and status changes are stored in this browser only. This screen does not provide admin authentication.
+  </aside>
+
+  <section class="stats-grid" aria-label="Order totals">
+    <article class="stat-card">
+      <span>Total orders</span>
+      <strong>{{ orderService.orders().length }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>In progress</span>
+      <strong>{{ activeOrders }}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Delivered</span>
+      <strong>{{ deliveredOrders }}</strong>
+    </article>
+  </section>
+
+  @if (orderService.orders().length) {
+    <section class="admin-orders" aria-label="Manage orders">
+      @for (order of orderService.orders(); track order.orderId) {
+        <article class="admin-order-card">
+          <div class="admin-order-heading">
+            <div>
+              <span class="order-date">{{ order.createdAt | date:'medium' }}</span>
+              <h2>{{ order.orderId }}</h2>
+            </div>
+            <label class="status-control">
+              <span>Status</span>
+              <select
+                [value]="order.status"
+                [attr.aria-label]="'Update status for order ' + order.orderId"
+                (change)="updateStatus(order.orderId, $event)"
+              >
+                @for (status of statusOptions; track status) {
+                  <option [value]="status">{{ status }}</option>
+                }
+              </select>
+            </label>
+          </div>
+
+          <div class="admin-order-body">
+            <div class="customer-info">
+              <h3>{{ order.customer.fullName }}</h3>
+              <p>{{ order.customer.mobile }}</p>
+              @if (order.customer.email) {
+                <p>{{ order.customer.email }}</p>
+              }
+              <p>{{ order.customer.address }}</p>
+            </div>
+            <div class="admin-items">
+              @for (item of order.items; track item.food.id) {
+                <span>{{ item.food.name }} × {{ item.quantity }}</span>
+              }
+            </div>
+            <div class="admin-order-total">
+              <span>{{ order.paymentMethod }}</span>
+              <strong>₹{{ order.grandTotal }}</strong>
+            </div>
+          </div>
+
+          <a [routerLink]="['/orders', order.orderId]" class="details-link">
+            View customer tracking page →
+          </a>
+        </article>
+      }
+    </section>
+  } @else {
+    <section class="empty-admin">
+      <h2>No orders to manage</h2>
+      <p>Orders placed from checkout will appear on this dashboard.</p>
+      <a routerLink="/" class="details-link">Go to the menu →</a>
+    </section>
+  }
+</main>
+
+<app-footer></app-footer>

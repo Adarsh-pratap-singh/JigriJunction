@@ -1,0 +1,286 @@
+:host {
+  display: block;
+  color: #29231f;
+}
+
+.details-page {
+  min-height: 65vh;
+  padding: 50px 8% 85px;
+  background: #fffaf6;
+}
+
+.back-link,
+.primary-link {
+  color: #df6422;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-heading {
+  margin: 24px 0;
+}
+
+.section-tag {
+  color: #ed702b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-heading h1 {
+  margin: 9px 0;
+  font-size: 30px;
+}
+
+.page-heading p,
+.card-heading p,
+.updated-at {
+  color: #888;
+}
+
+.details-card,
+.not-found {
+  padding: 25px;
+  border: 1px solid #eee;
+  border-radius: 13px;
+  background: #fff;
+}
+
+.details-card h2 {
+  margin: 0 0 20px;
+  font-size: 19px;
+}
+
+.tracking-card {
+  margin-bottom: 22px;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.card-heading h2 {
+  margin-bottom: 8px;
+}
+
+.card-heading p {
+  margin: 0;
+}
+
+.card-heading strong {
+  color: #df6422;
+}
+
+.updated-at {
+  font-size: 12px;
+}
+
+.tracking-timeline {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 32px 0 5px;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #999;
+  text-align: center;
+  font-size: 12px;
+}
+
+.timeline-step:not(:last-child)::after {
+  position: absolute;
+  top: 16px;
+  left: calc(50% + 17px);
+  width: calc(100% - 34px);
+  height: 2px;
+  background: #e8e2dd;
+  content: '';
+}
+
+.timeline-step.complete::after {
+  background: #ed702b;
+}
+
+.step-marker {
+  z-index: 1;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid #e8e2dd;
+  border-radius: 50%;
+  background: #fff;
+  font-weight: 700;
+}
+
+.timeline-step.complete,
+.timeline-step.current {
+  color: #29231f;
+}
+
+.timeline-step.complete .step-marker,
+.timeline-step.current .step-marker {
+  border-color: #ed702b;
+  background: #ed702b;
+  color: #fff;
+}
+
+.timeline-step.current .step-marker {
+  box-shadow: 0 0 0 4px #ffecdf;
+}
+
+.cancelled-message {
+  margin: 24px 0 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: #ffebea;
+  color: #a33b35;
+}
+
+.details-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: start;
+  gap: 22px;
+}
+
+.order-item {
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 0;
+  border-bottom: 1px solid #f0ece9;
+}
+
+.order-item img {
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.item-info span {
+  color: #888;
+  font-size: 12px;
+}
+
+.order-item > strong {
+  font-size: 13px;
+}
+
+.price-summary,
+.delivery-card dl {
+  margin: 18px 0 0;
+}
+
+.price-summary div,
+.delivery-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 11px 0;
+  font-size: 13px;
+}
+
+.price-summary dt,
+.delivery-card dt {
+  color: #777;
+}
+
+.price-summary dd,
+.delivery-card dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.price-summary .grand-total {
+  margin-top: 8px;
+  padding-top: 17px;
+  border-top: 1px solid #eee;
+  font-weight: 700;
+}
+
+.price-summary .grand-total dd {
+  color: #ed702b;
+  font-size: 18px;
+}
+
+.delivery-card dl div {
+  align-items: flex-start;
+  border-bottom: 1px solid #f3f0ed;
+}
+
+.delivery-card dl div:last-child {
+  border-bottom: 0;
+}
+
+.not-found {
+  max-width: 650px;
+  margin: 35px auto;
+  text-align: center;
+}
+
+.not-found h1 {
+  font-size: 27px;
+}
+
+.not-found p {
+  color: #888;
+}
+
+.primary-link {
+  display: inline-block;
+  margin-top: 12px;
+}
+
+@media (max-width: 800px) {
+  .details-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .details-page {
+    padding: 40px 5%;
+  }
+
+  .details-card {
+    padding: 19px;
+  }
+
+  .card-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .tracking-timeline {
+    gap: 8px;
+  }
+
+  .timeline-step {
+    font-size: 10px;
+  }
+
+  .timeline-step:not(:last-child)::after {
+    left: calc(50% + 15px);
+    width: calc(100% - 30px);
+  }
+}

@@ -1,0 +1,90 @@
+<app-navbar></app-navbar>
+
+<main class="details-page">
+  @if (order; as currentOrder) {
+    <a routerLink="/orders" class="back-link">← Back to My Orders</a>
+
+    <header class="page-heading">
+      <span class="section-tag">ORDER DETAILS</span>
+      <h1>{{ currentOrder.orderId }}</h1>
+      <p>Placed {{ currentOrder.createdAt | date:'medium' }}</p>
+    </header>
+
+    <section class="details-card tracking-card" aria-labelledby="tracking-title">
+      <div class="card-heading">
+        <div>
+          <h2 id="tracking-title">Order tracking</h2>
+          <p>Current status: <strong>{{ currentOrder.status }}</strong></p>
+        </div>
+        <span class="updated-at">Updated {{ currentOrder.updatedAt | date:'short' }}</span>
+      </div>
+
+      @if (currentOrder.status === 'Cancelled') {
+        <p class="cancelled-message">This order has been cancelled.</p>
+      } @else {
+        <ol class="tracking-timeline">
+          @for (status of trackingStatuses; track status; let index = $index) {
+            <li
+              class="timeline-step"
+              [class.complete]="index < currentStepIndex"
+              [class.current]="index === currentStepIndex"
+            >
+              <span class="step-marker" aria-hidden="true">
+                @if (index < currentStepIndex) { ✓ } @else { {{ index + 1 }} }
+              </span>
+              <span class="step-label">{{ status }}</span>
+            </li>
+          }
+        </ol>
+      }
+    </section>
+
+    <div class="details-layout">
+      <section class="details-card items-card">
+        <h2>Items in your order</h2>
+        @for (item of currentOrder.items; track item.food.id) {
+          <article class="order-item">
+            <img [src]="item.food.image" [alt]="item.food.name">
+            <div class="item-info">
+              <strong>{{ item.food.name }}</strong>
+              <span>Quantity: {{ item.quantity }}</span>
+            </div>
+            <strong>₹{{ item.food.price * item.quantity }}</strong>
+          </article>
+        }
+
+        <dl class="price-summary">
+          <div><dt>Subtotal</dt><dd>₹{{ currentOrder.subTotal }}</dd></div>
+          <div><dt>GST</dt><dd>₹{{ currentOrder.gst }}</dd></div>
+          <div><dt>Delivery fee</dt><dd>₹{{ currentOrder.deliveryFee }}</dd></div>
+          <div class="grand-total"><dt>Total</dt><dd>₹{{ currentOrder.grandTotal }}</dd></div>
+        </dl>
+      </section>
+
+      <aside class="details-card delivery-card">
+        <h2>Delivery details</h2>
+        <dl>
+          <div><dt>Name</dt><dd>{{ currentOrder.customer.fullName }}</dd></div>
+          <div><dt>Mobile</dt><dd>{{ currentOrder.customer.mobile }}</dd></div>
+          @if (currentOrder.customer.email) {
+            <div><dt>Email</dt><dd>{{ currentOrder.customer.email }}</dd></div>
+          }
+          <div><dt>Address</dt><dd>{{ currentOrder.customer.address }}</dd></div>
+          <div><dt>Payment</dt><dd>{{ currentOrder.paymentMethod }}</dd></div>
+          @if (currentOrder.customer.instructions) {
+            <div><dt>Instructions</dt><dd>{{ currentOrder.customer.instructions }}</dd></div>
+          }
+        </dl>
+      </aside>
+    </div>
+  } @else {
+    <section class="not-found">
+      <span class="section-tag">ORDER NOT FOUND</span>
+      <h1>We couldn't find that order.</h1>
+      <p>It may have been removed from this browser's demo storage.</p>
+      <a routerLink="/orders" class="primary-link">Back to My Orders</a>
+    </section>
+  }
+</main>
+
+<app-footer></app-footer>

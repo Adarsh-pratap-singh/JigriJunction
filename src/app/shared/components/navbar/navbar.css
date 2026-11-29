@@ -39,6 +39,7 @@
 
 .nav-links {
   display: flex;
+  align-items: center;
   gap: 35px;
 }
 
@@ -74,11 +75,24 @@
 
 @media (max-width: 650px) {
   .navbar {
+    height: auto;
+    min-height: 82px;
+    flex-wrap: wrap;
     padding: 0 5%;
   }
 
   .nav-links {
-    display: none;
+    order: 1;
+    justify-content: center;
+    overflow-x: auto;
+    width: 100%;
+    gap: 18px;
+    margin: 8px 0 12px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    white-space: nowrap;
   }
 
   .brand {

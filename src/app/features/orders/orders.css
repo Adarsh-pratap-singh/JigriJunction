@@ -1,0 +1,168 @@
+:host {
+  display: block;
+  color: #29231f;
+}
+
+.orders-page {
+  min-height: 65vh;
+  padding: 60px 8% 85px;
+  background: #fffaf6;
+}
+
+.page-heading {
+  margin-bottom: 32px;
+}
+
+.section-tag {
+  color: #ed702b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.page-heading h1 {
+  margin: 12px 0;
+  font-size: 36px;
+}
+
+.page-heading p,
+.order-label {
+  color: #888;
+}
+
+.orders-list {
+  display: grid;
+  gap: 18px;
+  max-width: 900px;
+}
+
+.order-card {
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 13px;
+}
+
+.order-card-heading,
+.order-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.order-label {
+  font-size: 12px;
+}
+
+.order-card h2 {
+  margin: 5px 0 0;
+  font-size: 17px;
+}
+
+.status-badge {
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.status-confirmed,
+.status-preparing {
+  color: #9a5a08;
+  background: #fff3d6;
+}
+
+.status-ready,
+.status-out-for-delivery {
+  color: #245eaa;
+  background: #e8f1ff;
+}
+
+.status-delivered {
+  color: #218046;
+  background: #e7f7ed;
+}
+
+.status-cancelled {
+  color: #a33b35;
+  background: #ffebea;
+}
+
+.order-meta {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  color: #777;
+  font-size: 13px;
+}
+
+.order-meta strong {
+  margin-left: auto;
+  color: #29231f;
+}
+
+.order-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 17px;
+}
+
+.order-items span {
+  padding: 7px 10px;
+  border-radius: 6px;
+  background: #fff6ef;
+  color: #6f6259;
+  font-size: 12px;
+}
+
+.details-link,
+.primary-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #df6422;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.details-link:hover,
+.primary-link:hover {
+  color: #bd4d14;
+}
+
+.empty-orders {
+  max-width: 650px;
+  margin: auto;
+  padding: 55px 20px;
+  border-radius: 15px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty-icon {
+  font-size: 54px;
+}
+
+.empty-orders p {
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .orders-page {
+    padding: 45px 5%;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+
+  .order-card-heading {
+    align-items: flex-start;
+  }
+}

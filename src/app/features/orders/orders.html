@@ -1,0 +1,52 @@
+<app-navbar></app-navbar>
+
+<main class="orders-page">
+  <header class="page-heading">
+    <span class="section-tag">YOUR JIGRI JUNCTION ORDERS</span>
+    <h1>My Orders</h1>
+    <p>Check your order history and follow your food on its way.</p>
+  </header>
+
+  @if (orderService.orders().length) {
+    <section class="orders-list" aria-label="Order history">
+      @for (order of orderService.orders(); track order.orderId) {
+        <article class="order-card">
+          <div class="order-card-heading">
+            <div>
+              <span class="order-label">Order</span>
+              <h2>{{ order.orderId }}</h2>
+            </div>
+            <span class="status-badge" [ngClass]="statusClass(order.status)">
+              {{ order.status }}
+            </span>
+          </div>
+
+          <div class="order-meta">
+            <span>Placed {{ order.createdAt | date:'medium' }}</span>
+            <span>{{ order.items.length }} {{ order.items.length === 1 ? 'item' : 'items' }}</span>
+            <strong>₹{{ order.grandTotal }}</strong>
+          </div>
+
+          <div class="order-items">
+            @for (item of order.items; track item.food.id) {
+              <span>{{ item.food.name }} × {{ item.quantity }}</span>
+            }
+          </div>
+
+          <a class="details-link" [routerLink]="['/orders', order.orderId]">
+            View order details <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      }
+    </section>
+  } @else {
+    <section class="empty-orders">
+      <div class="empty-icon" aria-hidden="true">🍽️</div>
+      <h2>No orders yet</h2>
+      <p>Your placed orders will show up here.</p>
+      <a routerLink="/" class="primary-link">Explore the menu</a>
+    </section>
+  }
+</main>
+
+<app-footer></app-footer>
